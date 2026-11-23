@@ -202,6 +202,7 @@ footer > strong { display:block; }
 .wedding-schedule-section.visible .schedule-row:nth-child(3) { animation-delay:.76s; }
 .wedding-schedule-section.visible .schedule-row:nth-child(4) { animation-delay:.90s; }
 .wedding-schedule-section.visible .schedule-row:nth-child(5) { animation-delay:1.04s; }
+.wedding-schedule-section.visible .schedule-row:nth-child(6) { animation-delay:1.18s; }
 @keyframes schedule-card-rise { to { opacity:1; transform:translateY(0) scale(1); } }
 @keyframes schedule-row-arrive { to { opacity:1; transform:translateX(0); } }
 
@@ -287,4 +288,95 @@ footer.visible .monogram-names { animation:monogram-names-reveal .85s cubic-bezi
   .poster-card figcaption,.poster-card figcaption strong,.poster-card figcaption::before,.poster-card figcaption::after { animation-duration:.01ms!important; animation-delay:0s!important; opacity:1!important; filter:none!important; }
   .poster-card figcaption strong { transform:none!important; }
   .poster-card figcaption::before,.poster-card figcaption::after { transform:translate(0,-50%)!important; }
+}
+/* Large, readable double-pulse emphasis used throughout the invitation. */
+.date-blink {
+  display: inline-block;
+  font-size: 1.14em;
+  font-weight: 800;
+  animation: wedding-date-attention 2.7s cubic-bezier(.2,.8,.2,1) infinite;
+  transform-origin: center;
+  will-change: transform, filter, text-shadow;
+}
+
+.schedule-date-heading.date-blink {
+  color: #9b2540;
+  font-size: clamp(1.08rem, 4vw, 1.42rem);
+  letter-spacing: .085em;
+}
+
+.schedule-row span small {
+  display: block;
+  margin-top: .12rem;
+  font-size: .73em;
+  font-weight: 600;
+  letter-spacing: .015em;
+  opacity: .82;
+}
+
+.schedule-row strong {
+  text-align: right;
+}
+
+.event-date-badge {
+  position: relative;
+  z-index: 4;
+  display: table;
+  flex: 0 0 auto;
+  margin: .65rem auto 0;
+  padding: .46rem 1rem;
+  border: 2px solid #d7a83d;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fffdf2, #f8e7b6) !important;
+  color: #681b32 !important;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(.98rem, 3.4vw, 1.14rem);
+  font-weight: 800;
+  letter-spacing: .045em;
+  line-height: 1.25;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #681b32;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .9) !important;
+  box-shadow: 0 5px 18px rgba(40, 8, 22, .28), inset 0 0 0 2px rgba(255, 255, 255, .72);
+}
+
+.poster-card figcaption:has(.event-date-badge) {
+  flex-direction: column;
+}
+
+@keyframes wedding-date-attention {
+  0%, 46%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+    text-shadow: 0 0 0 rgba(235, 184, 71, 0);
+  }
+  8% {
+    transform: scale(1.09) rotate(-.35deg);
+    filter: brightness(1.48) saturate(1.18);
+    text-shadow: 0 0 16px rgba(235, 184, 71, .96), 0 2px 7px rgba(119, 32, 49, .24);
+  }
+  16% {
+    transform: scale(1.025) rotate(.25deg);
+    filter: brightness(1.1);
+    text-shadow: 0 0 7px rgba(235, 184, 71, .55);
+  }
+  25% {
+    transform: scale(1.075);
+    filter: brightness(1.42) saturate(1.14);
+    text-shadow: 0 0 14px rgba(235, 184, 71, .88), 0 2px 7px rgba(119, 32, 49, .2);
+  }
+  36% {
+    transform: scale(1);
+    filter: brightness(1.06);
+    text-shadow: 0 0 5px rgba(235, 184, 71, .38);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .date-blink {
+    animation: none !important;
+    transform: none;
+    filter: none;
+    text-shadow: 0 0 8px rgba(235, 184, 71, .55);
+  }
 }
