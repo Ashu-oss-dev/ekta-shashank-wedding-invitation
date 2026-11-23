@@ -1,0 +1,31 @@
+EKTA & SHASHANK WEDDING INVITATION — VERCEL DEPLOYMENT
+
+Recommended GitHub repository name:
+ekta-shashank-wedding-invitation
+
+1. Extract this ZIP into a normal folder.
+2. Create an empty GitHub repository with the recommended name.
+3. Open Command Prompt inside the extracted folder.
+4. Run the following commands, replacing YOUR-GITHUB-USERNAME:
+
+git init
+git add .
+git commit -m "Wedding invitation website"
+git branch -M main
+git remote add origin https://github.com/YOUR-GITHUB-USERNAME/ekta-shashank-wedding-invitation.git
+git push -u origin main
+
+5. Open https://vercel.com/new
+6. Import ekta-shashank-wedding-invitation.
+7. Keep Framework Preset as Other.
+8. Leave Build Command empty.
+9. Leave Root Directory as the repository root.
+10. Click Deploy.
+
+For later website updates:
+
+git add .
+git commit -m "Update wedding invitation"
+git push
+
+Vercel will automatically deploy every pushed update.
