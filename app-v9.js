@@ -18,8 +18,15 @@ function softlyStartInvitationMusic() {
       invitationMusic.volume = Math.min(targetVolume, invitationMusic.volume + fadeStep);
       if (invitationMusic.volume >= targetVolume) clearInterval(fade);
     }, 100);
-  }).catch(() => {});
+  }).catch(() => {
+    invitationMusicStarted = false;
+  });
 }
+
+// Retry on a later gesture if the browser blocks delayed audio playback.
+document.addEventListener('pointerdown', () => {
+  if (!document.body.classList.contains('envelope-locked')) softlyStartInvitationMusic();
+});
 
 function revealInvitation() {
   softlyStartInvitationMusic();
@@ -35,13 +42,15 @@ function beginInvitationTransition() {
   if (envelopeTransitionStarted) return;
   envelopeTransitionStarted = true;
   envelopeIntro?.classList.add('light-reveal');
-  setTimeout(revealInvitation, 720);
+  setTimeout(revealInvitation, 300);
 }
 
 envelopeTrigger?.addEventListener('click', async () => {
   if (envelopeIntro?.classList.contains('is-opening')) return;
   envelopeIntro?.classList.add('is-opening');
   if (invitationMusic) {
+    // Unlock playback during the tap, but keep the doors completely silent.
+    // revealInvitation rewinds the track so its beginning is never skipped.
     invitationMusic.muted = true;
     invitationMusic.volume = 0;
     invitationMusic.currentTime = 0;
@@ -58,7 +67,7 @@ envelopeTrigger?.addEventListener('click', async () => {
   }
 });
 envelopeVideo?.addEventListener('timeupdate', () => {
-  if (envelopeVideo.currentTime >= 6.65) beginInvitationTransition();
+  if (envelopeVideo.currentTime >= 5.2) beginInvitationTransition();
 });
 envelopeVideo?.addEventListener('ended', beginInvitationTransition, { once: true });
 envelopeVideo?.addEventListener('error', revealInvitation, { once: true });
